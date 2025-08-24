@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  web:
+    hostname: Django-web-app
+    build: ./composeproject
+    ports:
+      - "8083:8000"
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: composeproject
+      POSTGRES_USER: django
+      POSTGRES_PASSWORD: changeme
+    ports:
+      - "5432:5432"
+
